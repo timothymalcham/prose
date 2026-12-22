@@ -30,7 +30,7 @@ from prose_engine.models.metrics import (
     SectionAnalysis,
     SentenceProfile,
 )
-from prose_engine.nlp.lexicons import NOMINALIZATION_SUFFIXES
+from prose_engine.nlp.lexicons import NOMINALIZATION_SUFFIXES, PUBLIC_VERBS
 from prose_engine.nlp.pipeline import ParsedDocument, parse_document
 
 
@@ -53,8 +53,27 @@ def analyze_snapshot(
     )
 
 
+def _is_bare_speech_tag(segment: str) -> bool:
+    words = [w.strip(".,!?;:—-").lower() for w in segment.split() if w.strip(".,!?;:—-")]
+    if not words or len(words) > 4:
+        return False
+    for w in words:
+        if (
+            w in PUBLIC_VERBS
+            or w.removesuffix("ed") in PUBLIC_VERBS
+            or w.removesuffix("d") in PUBLIC_VERBS
+            or w.removesuffix("s") in PUBLIC_VERBS
+        ):
+            return True
+    return False
+
+
 def _split_dialogue_and_narration(parsed: ParsedDocument) -> tuple[str, str]:
-    """Separate quoted dialogue from narration so voice & syntax can be inspected independently."""
+    """Separate quoted dialogue from narration so voice & syntax can be inspected independently.
+
+    Short bare attribution tags immediately following removed quotes (e.g., 'Marcus barked.')
+    are excluded from the narration prose stream so dialogue pacing does not distort narration metrics.
+    """
     if not parsed.dialogue_char_ranges:
         return "", parsed.text
 
@@ -63,14 +82,18 @@ def _split_dialogue_and_narration(parsed: ParsedDocument) -> tuple[str, str]:
     cursor = 0
     for start, end in parsed.dialogue_char_ranges:
         if start > cursor:
-            narration_parts.append(parsed.text[cursor:start])
+            segment = parsed.text[cursor:start].strip()
+            if segment and not (cursor > 0 and _is_bare_speech_tag(segment)):
+                narration_parts.append(segment)
         # Strip outer quote marks for clean parsing of spoken text
         spoken = parsed.text[start:end].strip(' "“”')
         if spoken:
             dialogue_parts.append(spoken)
         cursor = end
     if cursor < len(parsed.text):
-        narration_parts.append(parsed.text[cursor:])
+        tail = parsed.text[cursor:].strip()
+        if tail and not _is_bare_speech_tag(tail):
+            narration_parts.append(tail)
 
     return "\n".join(dialogue_parts).strip(), " ".join(narration_parts).strip()
 

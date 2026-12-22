@@ -147,9 +147,10 @@ PRIVATE_VERBS: frozenset[str] = frozenset({
 
 # Biber public verbs (speech/reporting -> narrative register)
 PUBLIC_VERBS: frozenset[str] = frozenset({
-    "say", "tell", "ask", "reply", "answer", "whisper", "shout", "murmur",
+    "say", "said", "tell", "told", "ask", "reply", "replied", "answer", "whisper",
+    "shout", "yell", "bark", "call", "cry", "cried", "hiss", "growl", "murmur",
     "mutter", "declare", "announce", "claim", "explain", "warn", "promise",
-    "admit", "deny", "insist", "argue", "report", "add", "snap", "sigh",
+    "admit", "deny", "insist", "argue", "report", "add", "snap", "snapped", "sigh",
 })
 
 STATIVE_COPULA_LEMMAS: frozenset[str] = frozenset({

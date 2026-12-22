@@ -134,7 +134,7 @@ def analyze_surface(
                 )
             )
 
-    # 3. Internal proper-noun / character naming inconsistencies (edit distance == 1 on single-token PERSON/GPE/ORG)
+    # 3. Internal proper-noun / character naming inconsistencies (edit distance == 1 on single-token PERSON/GPE/ORG or PROPN)
     entity_counts: Counter[str] = Counter()
     entity_spans: dict[str, tuple[int, int]] = {}
     for ent in parsed.doc.ents:
@@ -143,6 +143,23 @@ def analyze_surface(
             if len(name) >= 5 and name.isalpha() and name[0].isupper():
                 entity_counts[name] += 1
                 entity_spans.setdefault(name, (ent.start_char, ent.end_char))
+
+    # Also collect single-token PROPNs (catches invented fantasy/sci-fi character & place names missed by small NER)
+    _non_name_ent_types = {"DATE", "TIME", "CARDINAL", "ORDINAL", "MONEY", "PERCENT", "QUANTITY", "LANGUAGE"}
+    for tok in parsed.doc:
+        if (
+            tok.pos_ == "PROPN"
+            and tok.ent_type_ not in _non_name_ent_types
+            and len(tok.text) >= 5
+            and tok.is_alpha
+            and tok.text[0].isupper()
+        ):
+            name = tok.text
+            if name not in entity_spans:
+                entity_spans[name] = (tok.idx, tok.idx + len(name))
+            # Avoid double-counting if already counted via single-token NER span
+            if not any(ent.start == tok.i and ent.end == tok.i + 1 and ent.label_ in {"PERSON", "GPE", "ORG"} for ent in parsed.doc.ents):
+                entity_counts[name] += 1
 
     names = sorted(entity_counts.keys())
     reported_pairs: set[tuple[str, str]] = set()

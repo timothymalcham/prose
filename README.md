@@ -87,3 +87,15 @@ report = engine.analyze_stateless(
 )
 payload = report.to_dict()  # Fully JSON-serializable for web APIs
 ```
+
+### Empirical Benchmark & Fairness Harness
+
+Validate every analyzer dimension by dimension (surface P/R/F1, readability processing-load correlation, cohesion ROC-AUC & pronoun ambiguity, Biber register ordering, adversarial cross-topic voice confounding, dialect fairness audit, and goal-conditioned adjudication):
+
+```bash
+# Run all 7 benchmark suites as Markdown (or --json for CI tracking)
+prose-engine benchmark --fail-on-regression
+
+# Plug in external corpora (e.g., CLEAR readability CSV or cross-topic authorship JSONL)
+python -m prose_engine.benchmarks --clear-csv path/to/clear_corpus.csv --json --out report.json
+```

@@ -19,6 +19,8 @@ from prose_engine.nlp.lexicons import (
 from prose_engine.nlp.pipeline import ParsedDocument
 
 CONTENT_POS = frozenset({"NOUN", "PROPN", "VERB", "ADJ"})
+_WEATHER_VERBS = frozenset({"rain", "snow", "hail", "sleet", "drizzle", "thunder", "pour", "freeze"})
+_NON_ANIM_ENT_TYPES = frozenset({"DATE", "TIME", "MONEY", "PERCENT", "ORDINAL", "CARDINAL", "QUANTITY", "LOC", "FAC"})
 
 
 def _content_lemmas(sent) -> set[str]:
@@ -46,7 +48,8 @@ def _candidate_antecedents(sent, pron_lower: str) -> list[str]:
     seen: set[str] = set()
 
     if pron_lower in SINGULAR_ANIM_PRONOUNS:
-        # Prefer PERSON NER entities and singular animate proper nouns/subjects
+        # Prefer PERSON NER entities and proper nouns in animate argument slots
+        # (small NER models often mislabel standalone character names as GPE/ORG/NORP)
         for ent in sent.ents:
             if ent.label_ == "PERSON":
                 norm = ent.text.strip()
@@ -54,7 +57,11 @@ def _candidate_antecedents(sent, pron_lower: str) -> list[str]:
                     seen.add(norm.lower())
                     candidates.append(norm)
         for tok in sent:
-            if tok.pos_ == "PROPN" and tok.ent_type_ in {"", "PERSON"} and tok.dep_ in {"nsubj", "dobj", "pobj", "iobj", "conj"}:
+            if (
+                tok.pos_ == "PROPN"
+                and tok.ent_type_ not in _NON_ANIM_ENT_TYPES
+                and tok.dep_ in {"nsubj", "nsubjpass", "dobj", "iobj", "conj"}
+            ):
                 norm = tok.text.strip()
                 if norm.lower() not in seen and len(norm) >= 2:
                     seen.add(norm.lower())
@@ -143,13 +150,16 @@ def analyze_cohesion(parsed: ParsedDocument) -> CohesionMetrics:
             low = tok.lower_
             if tok.pos_ != "PRON" or low not in THIRD_PERSON_PRONOUNS:
                 continue
-            # Ignore pleonastic/expletive "it" ("It was raining", "It is clear that...")
+            # Ignore pleonastic/expletive "it" ("It was raining", "It is clear that...", "It seems likely that...")
             if tok.dep_ == "expl":
                 continue
-            if low == "it" and tok.head.lemma_ in {"be", "seem", "appear"} and any(
-                c.dep_ in {"ccomp", "xcomp", "acomp"} for c in tok.head.children
-            ):
-                continue
+            if low == "it":
+                if tok.head.lemma_.lower() in _WEATHER_VERBS:
+                    continue
+                if tok.head.lemma_.lower() in {"be", "seem", "appear", "become", "remain", "turn"} and any(
+                    d.dep_ in {"ccomp", "xcomp"} for d in tok.head.subtree
+                ):
+                    continue
             # Focus on grammatical subject or early clause pronouns where attachment matters most
             if tok.dep_ not in {"nsubj", "nsubjpass", "poss", "dobj"}:
                 continue

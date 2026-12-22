@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from prose_engine.benchmarks.runner import AVAILABLE_SUITES, run_benchmark_suite
 from prose_engine.engine import ProseEngine
 from prose_engine.models.document import DocumentMetadata
 from prose_engine.models.goals import TextFunction
@@ -45,6 +46,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_under = sub.add_parser("understand", help="Inspect what the engine has learned about a writer.")
     p_under.add_argument("writer_id")
     p_under.add_argument("--json", action="store_true", dest="as_json")
+
+    p_bench = sub.add_parser("benchmark", help="Run the empirical dimension & fairness benchmark harness.")
+    p_bench.add_argument("--suite", action="append", choices=list(AVAILABLE_SUITES))
+    p_bench.add_argument("--clear-csv", type=Path, default=None)
+    p_bench.add_argument("--authorship-jsonl", type=Path, default=None)
+    p_bench.add_argument("--json", action="store_true", dest="as_json")
+    p_bench.add_argument("--out", type=Path, default=None)
+    p_bench.add_argument("--fail-on-regression", action="store_true")
 
     return parser
 
@@ -102,6 +111,21 @@ def main(argv: list[str] | None = None) -> int:
                 print("\nStylistic Modes:")
                 for m in u.stylistic_modes:
                     print(f"  - {m.label}: {len(m.document_ids)} texts ({json.dumps(m.distinguishing_features)})")
+        return 0
+
+    if args.command == "benchmark":
+        report = run_benchmark_suite(
+            suites=args.suite,
+            clear_csv=args.clear_csv,
+            authorship_jsonl=args.authorship_jsonl,
+        )
+        rendered = report.to_json() if args.as_json else report.to_markdown()
+        if args.out is not None:
+            args.out.write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered)
+        if args.fail_on_regression and not report.all_passed:
+            return 1
         return 0
 
     return 1
