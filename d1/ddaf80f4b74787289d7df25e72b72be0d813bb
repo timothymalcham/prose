@@ -1,0 +1,67 @@
+.gitignore
+  s_defa31fb044def::t_74c8c2b639cd20 1-13
+README.md
+  s_defa31fb044def::t_a407b901098268 1-89
+deep-research-report.md
+  s_defa31fb044def::t_8dcf4ed22d8819 1-156
+pyproject.toml
+  s_defa31fb044def::t_e33d611222de2c 1-52
+src/prose_engine/__init__.py
+  s_defa31fb044def::t_106502e282cbcb 1-95
+src/prose_engine/adjudication/__init__.py
+  s_7143edd23c5f0b::t_c09c6cd6c28b68 1-15
+src/prose_engine/adjudication/intentionality.py
+  s_7143edd23c5f0b::t_af5d6fac9c82a7 1-309
+src/prose_engine/adjudication/templates.py
+  s_defa31fb044def::t_7e468032e06141 1-640
+src/prose_engine/analyzers/runner.py
+  s_defa31fb044def::t_639d458afa65b6 1-183
+src/prose_engine/analyzers/surface.py
+  s_defa31fb044def::t_a9ea15809677fc 1-257
+src/prose_engine/baselines/goal_fit.py
+  s_defa31fb044def::t_40af4f2a1096ca 1-233
+src/prose_engine/cli.py
+  s_defa31fb044def::t_4493f519dd654a 1-111
+src/prose_engine/ml/clustering.py
+  s_defa31fb044def::t_731f25a5f7551f 1-183
+src/prose_engine/ml/voice_model.py
+  s_defa31fb044def::t_203c9a1a54453d 1-244
+src/prose_engine/models/__init__.py
+  s_defa31fb044def::t_f2b26f9893e419 1-133
+src/prose_engine/models/metrics.py
+  s_defa31fb044def::t_73d6de26938c5f 1-288
+src/prose_engine/storage/__init__.py
+  s_7143edd23c5f0b::t_977fc53210c60c 1-7
+src/prose_engine/storage/base.py
+  s_7143edd23c5f0b::t_9be5b198f60027 1-52
+tests/test_dimensions.py
+  s_defa31fb044def::t_f43a698b7ed23f 1-125
+tests/test_goals_and_adjudication.py
+  s_defa31fb044def::t_9ca1a11a18bbd0 1-136
+tests/test_storage_and_privacy.py
+  s_defa31fb044def::t_6819f2c9412b57 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1ddaf80f4b74787289d7df25e72b72be0d813bb",
+  "prompts": {},
+  "sessions": {
+    "s_7143edd23c5f0b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "daecbb3d-89c9-4197-808a-390438862127",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Timothy Malcham <timothymalcham@gmail.com>"
+    },
+    "s_defa31fb044def": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd2d25e4-2d3e-4c84-b231-00f00f29dfee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Timothy Malcham <timothymalcham@gmail.com>"
+    }
+  }
+}
