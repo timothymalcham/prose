@@ -1,0 +1,77 @@
+.gitignore
+  s_b3bbf6f97dc715::t_4f60c7c32e8468 1-26
+README.md
+  s_b3bbf6f97dc715::t_c458c775f177b6 1-26,31-35,37,39-41,43,45,48-50
+benchmarks/README.md
+  s_b3bbf6f97dc715::t_2317e3ff57171e 1-17
+benchmarks/datasets/cohesion_passages.json
+  s_defa31fb044def::t_20ae3d6e69cd31 1-52
+benchmarks/datasets/dialect_fairness.json
+  s_defa31fb044def::t_1c426aef6441f8 1-90
+benchmarks/datasets/pronoun_ambiguity.json
+  s_defa31fb044def::t_99bd2b7c1f9fac 1-62
+benchmarks/datasets/readability_tiers.json
+  s_defa31fb044def::t_3afceecc76fe31 1-92
+benchmarks/datasets/register_corpus.json
+  s_defa31fb044def::t_e1724b4732c086 1-82
+benchmarks/datasets/surface_mechanics.json
+  s_defa31fb044def::t_a4187e114d1767 1-130
+benchmarks/datasets/topic_swap_authorship.json
+  s_defa31fb044def::t_aefc707a7e5d1d 1-74
+implementations/README.md
+  s_b3bbf6f97dc715::t_0d5b8ceda73d8e 1-17
+implementations/python/README.md
+  s_b3bbf6f97dc715::t_6c474c74a4aed5 1-102
+implementations/python/src/prose_engine/benchmarks/loaders.py
+  s_defa31fb044def::t_be581850da1ade 67-84
+implementations/python/tests/test_benchmarks.py
+  s_defa31fb044def::t_47f53980b804e8 14,89-120
+scripts/sync_spec.py
+  s_b3bbf6f97dc715::t_d32cb40161cc91 1-218
+spec/CONFORMANCE.md
+  s_b3bbf6f97dc715::t_88c9a62eb6d899 1-95
+spec/goal_presets.json
+  s_defa31fb044def::t_5cfc6ea3cbeae8 1-128
+spec/lexicons.json
+  s_defa31fb044def::t_29483a3014ce06 1-849
+spec/reference_bands.json
+  s_defa31fb044def::t_0174b994cad72a 1-388
+spec/schemas/analysis_report.schema.json
+  s_defa31fb044def::t_ac24de02eb5603 1-2093
+spec/schemas/benchmark_suite_report.schema.json
+  s_defa31fb044def::t_7be4a638c52935 1-182
+spec/schemas/dimension_snapshot.schema.json
+  s_defa31fb044def::t_bd3f19308a724b 1-793
+spec/schemas/document_input.schema.json
+  s_defa31fb044def::t_adfedc21685652 1-362
+spec/schemas/writer_goal_profile.schema.json
+  s_defa31fb044def::t_99bdd20607ac57 1-273
+spec/schemas/writer_profile.schema.json
+  s_defa31fb044def::t_ea318584359a83 1-1753
+spec/schemas/writer_understanding.schema.json
+  s_defa31fb044def::t_12b4939d8d8620 1-579
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9bff40a103c4d4a8d70cd5aaa28e5a3c993f580d",
+  "prompts": {},
+  "sessions": {
+    "s_b3bbf6f97dc715": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "698d2761-c1a9-4ce6-a7f2-ee92500b273c",
+        "model": "unknown"
+      },
+      "human_author": "Timothy Malcham <timothymalcham@gmail.com>"
+    },
+    "s_defa31fb044def": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd2d25e4-2d3e-4c84-b231-00f00f29dfee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Timothy Malcham <timothymalcham@gmail.com>"
+    }
+  }
+}
