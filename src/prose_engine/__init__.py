@@ -1,0 +1,95 @@
+"""prose_engine: Voice-preserving, non-generative prose analysis library.
+
+Built as an instrument panel for prose that measures 10 separate linguistic
+dimensions, compares every draft against three simultaneous baselines (the
+writer's own evolving corpus, their declared communicative goals, and
+goal-conditioned reference bands), adjudicates intentionality with explicit
+abstention, and learns a writer's style over time without normalizing their voice.
+"""
+
+from prose_engine.engine import ProseEngine
+from prose_engine.models import (
+    AnalysisReport,
+    AudienceAge,
+    BaselineComparison,
+    CommunicativePurpose,
+    Conspicuousness,
+    DialectVariety,
+    DimensionSnapshot,
+    DocumentInput,
+    DocumentMetadata,
+    EvidenceClass,
+    FeatureEvolution,
+    FeatureTrajectoryLabel,
+    FeedbackAction,
+    Genre,
+    GoalFitAssessment,
+    GoalPresets,
+    HierarchicalAnalysis,
+    IntentionalityVerdict,
+    NarrativeDistance,
+    Observation,
+    PacePreference,
+    ProtectedFeature,
+    ReadingExpertise,
+    RegisterPeriod,
+    SectionGoalOverride,
+    SectionInput,
+    StylisticMode,
+    TextFunction,
+    TextSpan,
+    VoiceSignatureSummary,
+    WriterAmbition,
+    WriterExperience,
+    WriterGoalProfile,
+    WriterProfile,
+    WriterUnderstanding,
+    WritingMode,
+)
+from prose_engine.storage import InMemoryStore, ProfileStore, SQLiteStore
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "AnalysisReport",
+    "AudienceAge",
+    "BaselineComparison",
+    "CommunicativePurpose",
+    "Conspicuousness",
+    "DialectVariety",
+    "DimensionSnapshot",
+    "DocumentInput",
+    "DocumentMetadata",
+    "EvidenceClass",
+    "FeatureEvolution",
+    "FeatureTrajectoryLabel",
+    "FeedbackAction",
+    "Genre",
+    "GoalFitAssessment",
+    "GoalPresets",
+    "HierarchicalAnalysis",
+    "InMemoryStore",
+    "IntentionalityVerdict",
+    "NarrativeDistance",
+    "Observation",
+    "PacePreference",
+    "ProfileStore",
+    "ProseEngine",
+    "ProtectedFeature",
+    "ReadingExpertise",
+    "RegisterPeriod",
+    "SQLiteStore",
+    "SectionGoalOverride",
+    "SectionInput",
+    "StylisticMode",
+    "TextFunction",
+    "TextSpan",
+    "VoiceSignatureSummary",
+    "WriterAmbition",
+    "WriterExperience",
+    "WriterGoalProfile",
+    "WriterProfile",
+    "WriterUnderstanding",
+    "WritingMode",
+    "__version__",
+]
