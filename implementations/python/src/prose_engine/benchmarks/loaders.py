@@ -64,6 +64,24 @@ def load_clear_readability_csv(
     return items
 
 
+def find_shared_datasets_dir() -> Path | None:
+    """Locate the monorepo's shared `benchmarks/datasets` directory when present."""
+    for parent in Path(__file__).resolve().parents:
+        candidate = parent / "benchmarks" / "datasets"
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
+def load_shared_json_dataset(filename: str) -> list[dict]:
+    """Load a canonical cross-language JSON fixture from `benchmarks/datasets/`."""
+    ds_dir = find_shared_datasets_dir()
+    if ds_dir is None:
+        raise FileNotFoundError("Could not locate shared benchmarks/datasets directory.")
+    target = ds_dir / filename
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
 def load_authorship_jsonl(jsonl_path: str | Path) -> list[AuthorshipItem]:
     """Load external authorship benchmark records from JSONL.
 

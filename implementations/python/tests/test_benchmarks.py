@@ -11,6 +11,7 @@ from prose_engine.benchmarks import (
     run_benchmark_suite,
 )
 from prose_engine.benchmarks.__main__ import main as bench_main
+from prose_engine.benchmarks.loaders import find_shared_datasets_dir, load_shared_json_dataset
 
 
 def test_all_seven_empirical_benchmarks_pass():
@@ -85,3 +86,35 @@ def test_benchmark_module_cli_json_output(tmp_path):
     payload = json.loads(out_file.read_text(encoding="utf-8"))
     assert payload["all_passed"] is True
     assert len(payload["results"]) == 2
+
+
+def test_shared_monorepo_spec_and_datasets_present():
+    ds_dir = find_shared_datasets_dir()
+    assert ds_dir is not None
+    expected_datasets = (
+        "surface_mechanics.json",
+        "readability_tiers.json",
+        "cohesion_passages.json",
+        "pronoun_ambiguity.json",
+        "register_corpus.json",
+        "topic_swap_authorship.json",
+        "dialect_fairness.json",
+    )
+    for fname in expected_datasets:
+        rows = load_shared_json_dataset(fname)
+        assert len(rows) >= 5
+
+    repo_root = ds_dir.parent.parent
+    schemas_dir = repo_root / "spec" / "schemas"
+    for schema_name in (
+        "writer_goal_profile.schema.json",
+        "document_input.schema.json",
+        "dimension_snapshot.schema.json",
+        "analysis_report.schema.json",
+        "writer_profile.schema.json",
+        "writer_understanding.schema.json",
+        "benchmark_suite_report.schema.json",
+    ):
+        schema_data = json.loads((schemas_dir / schema_name).read_text(encoding="utf-8"))
+        assert schema_data["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+

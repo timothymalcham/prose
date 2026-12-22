@@ -1,0 +1,273 @@
+{
+  "$defs": {
+    "AudienceAge": {
+      "enum": [
+        "children",
+        "middle_grade",
+        "young_adult",
+        "general_adult",
+        "specialist_adult"
+      ],
+      "title": "AudienceAge",
+      "type": "string"
+    },
+    "CommunicativePurpose": {
+      "enum": [
+        "entertain_immerse",
+        "aesthetic_exploration",
+        "persuade_argue",
+        "inform_explain",
+        "historical_analysis",
+        "reflect_memoir"
+      ],
+      "title": "CommunicativePurpose",
+      "type": "string"
+    },
+    "Conspicuousness": {
+      "description": "Whether prose aims to disappear behind story/argument or draw attention.",
+      "enum": [
+        "transparent",
+        "balanced",
+        "foregrounded"
+      ],
+      "title": "Conspicuousness",
+      "type": "string"
+    },
+    "DialectVariety": {
+      "description": "Explicit dialect policy to avoid mislabeling community grammar as error.",
+      "enum": [
+        "standard_us",
+        "standard_uk",
+        "standard_international",
+        "regional_colloquial",
+        "aave",
+        "scots_northern",
+        "world_english",
+        "constructed_fantasy",
+        "custom"
+      ],
+      "title": "DialectVariety",
+      "type": "string"
+    },
+    "Genre": {
+      "enum": [
+        "ya_fantasy",
+        "adult_fantasy",
+        "literary_fiction",
+        "middle_grade",
+        "thriller_mystery",
+        "sci_fi",
+        "historical_fiction",
+        "academic_history",
+        "academic_general",
+        "technical_nonfiction",
+        "personal_essay",
+        "journalism",
+        "general_fiction",
+        "general_nonfiction"
+      ],
+      "title": "Genre",
+      "type": "string"
+    },
+    "NarrativeDistance": {
+      "enum": [
+        "close_intimate",
+        "moderate",
+        "distant_omniscient",
+        "impersonal_analytical"
+      ],
+      "title": "NarrativeDistance",
+      "type": "string"
+    },
+    "PacePreference": {
+      "enum": [
+        "fast",
+        "balanced",
+        "measured",
+        "deliberately_slow"
+      ],
+      "title": "PacePreference",
+      "type": "string"
+    },
+    "ProtectedFeature": {
+      "description": "A stylistic feature the writer explicitly protects from normalization.",
+      "properties": {
+        "feature_key": {
+          "title": "Feature Key",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "scope": {
+          "default": "global",
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_key",
+        "reason"
+      ],
+      "title": "ProtectedFeature",
+      "type": "object"
+    },
+    "ReadingExpertise": {
+      "enum": [
+        "accessible",
+        "general",
+        "experienced_genre",
+        "literary_advanced",
+        "academic_specialist"
+      ],
+      "title": "ReadingExpertise",
+      "type": "string"
+    },
+    "RegisterPeriod": {
+      "enum": [
+        "contemporary",
+        "lightly_historical",
+        "historical_archaic",
+        "formal_timeless"
+      ],
+      "title": "RegisterPeriod",
+      "type": "string"
+    },
+    "WriterAmbition": {
+      "enum": [
+        "personal_expression",
+        "skill_building",
+        "traditional_publication",
+        "indie_publication",
+        "academic_dissertation",
+        "scholarly_publication",
+        "professional_communication"
+      ],
+      "title": "WriterAmbition",
+      "type": "string"
+    },
+    "WriterExperience": {
+      "enum": [
+        "new_writer",
+        "developing",
+        "experienced",
+        "professional",
+        "academic_researcher"
+      ],
+      "title": "WriterExperience",
+      "type": "string"
+    }
+  },
+  "description": "Structured representation of who the writer is, who they write for, and\nwhat communicative effects they intend.",
+  "properties": {
+    "label": {
+      "default": "Custom Writing Goal",
+      "title": "Label",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "experience": {
+      "$ref": "#/$defs/WriterExperience",
+      "default": "developing"
+    },
+    "ambition": {
+      "$ref": "#/$defs/WriterAmbition",
+      "default": "skill_building"
+    },
+    "genre": {
+      "$ref": "#/$defs/Genre",
+      "default": "general_fiction"
+    },
+    "audience_age": {
+      "$ref": "#/$defs/AudienceAge",
+      "default": "general_adult"
+    },
+    "reading_expertise": {
+      "$ref": "#/$defs/ReadingExpertise",
+      "default": "general"
+    },
+    "purpose": {
+      "$ref": "#/$defs/CommunicativePurpose",
+      "default": "entertain_immerse"
+    },
+    "narrative_distance": {
+      "$ref": "#/$defs/NarrativeDistance",
+      "default": "moderate"
+    },
+    "pace": {
+      "$ref": "#/$defs/PacePreference",
+      "default": "balanced"
+    },
+    "conspicuousness": {
+      "$ref": "#/$defs/Conspicuousness",
+      "default": "balanced"
+    },
+    "exposition_tolerance": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Exposition Tolerance",
+      "type": "number"
+    },
+    "ambiguity_tolerance": {
+      "default": 0.4,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ambiguity Tolerance",
+      "type": "number"
+    },
+    "terminology_tolerance": {
+      "default": 0.4,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Terminology Tolerance",
+      "type": "number"
+    },
+    "register_period": {
+      "$ref": "#/$defs/RegisterPeriod",
+      "default": "contemporary"
+    },
+    "dialect": {
+      "$ref": "#/$defs/DialectVariety",
+      "default": "standard_us"
+    },
+    "dialogue_dialect": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DialectVariety"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "custom_dialect_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Custom Dialect Notes"
+    },
+    "protected_features": {
+      "items": {
+        "$ref": "#/$defs/ProtectedFeature"
+      },
+      "title": "Protected Features",
+      "type": "array"
+    }
+  },
+  "title": "WriterGoalProfile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

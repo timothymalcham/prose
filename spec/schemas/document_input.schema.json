@@ -1,0 +1,362 @@
+{
+  "$defs": {
+    "Conspicuousness": {
+      "description": "Whether prose aims to disappear behind story/argument or draw attention.",
+      "enum": [
+        "transparent",
+        "balanced",
+        "foregrounded"
+      ],
+      "title": "Conspicuousness",
+      "type": "string"
+    },
+    "DialectVariety": {
+      "description": "Explicit dialect policy to avoid mislabeling community grammar as error.",
+      "enum": [
+        "standard_us",
+        "standard_uk",
+        "standard_international",
+        "regional_colloquial",
+        "aave",
+        "scots_northern",
+        "world_english",
+        "constructed_fantasy",
+        "custom"
+      ],
+      "title": "DialectVariety",
+      "type": "string"
+    },
+    "DocumentMetadata": {
+      "description": "Contextual metadata enabling valid longitudinal and cross-context comparison.",
+      "properties": {
+        "project_id": {
+          "default": "default",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "genre": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Genre"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_function": {
+          "$ref": "#/$defs/TextFunction",
+          "default": "general"
+        },
+        "pov_character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pov Character"
+        },
+        "narrator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narrator"
+        },
+        "writing_mode": {
+          "$ref": "#/$defs/WritingMode",
+          "default": "draft"
+        },
+        "chapter_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Number"
+        },
+        "section_goal_override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionGoalOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "title": "DocumentMetadata",
+      "type": "object"
+    },
+    "Genre": {
+      "enum": [
+        "ya_fantasy",
+        "adult_fantasy",
+        "literary_fiction",
+        "middle_grade",
+        "thriller_mystery",
+        "sci_fi",
+        "historical_fiction",
+        "academic_history",
+        "academic_general",
+        "technical_nonfiction",
+        "personal_essay",
+        "journalism",
+        "general_fiction",
+        "general_nonfiction"
+      ],
+      "title": "Genre",
+      "type": "string"
+    },
+    "PacePreference": {
+      "enum": [
+        "fast",
+        "balanced",
+        "measured",
+        "deliberately_slow"
+      ],
+      "title": "PacePreference",
+      "type": "string"
+    },
+    "SectionGoalOverride": {
+      "description": "Optional scene/chapter-level modulation of a writer's overall goals.",
+      "properties": {
+        "pace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PacePreference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conspicuousness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Conspicuousness"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exposition_tolerance": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exposition Tolerance"
+        },
+        "ambiguity_tolerance": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ambiguity Tolerance"
+        },
+        "dialect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DialectVariety"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_function": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextFunction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "SectionGoalOverride",
+      "type": "object"
+    },
+    "SectionInput": {
+      "description": "Optional explicit subsection/scene within a larger chapter or manuscript.",
+      "properties": {
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "text_function": {
+          "$ref": "#/$defs/TextFunction",
+          "default": "general"
+        },
+        "pov_character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pov Character"
+        },
+        "goal_override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionGoalOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "SectionInput",
+      "type": "object"
+    },
+    "TextFunction": {
+      "description": "Local communicative role of a scene, chapter, or passage.",
+      "enum": [
+        "general",
+        "action",
+        "reflection",
+        "exposition",
+        "dialogue_heavy",
+        "interior_monologue",
+        "argument",
+        "evidence_analysis",
+        "description",
+        "transition"
+      ],
+      "title": "TextFunction",
+      "type": "string"
+    },
+    "WritingMode": {
+      "description": "Writing modality affects syntax and lexical distributions.",
+      "enum": [
+        "draft",
+        "revision",
+        "polished",
+        "outline_notes",
+        "freewrite"
+      ],
+      "title": "WritingMode",
+      "type": "string"
+    }
+  },
+  "description": "Input payload for analysis.",
+  "properties": {
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/DocumentMetadata"
+    },
+    "sections": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/SectionInput"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sections"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "DocumentInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

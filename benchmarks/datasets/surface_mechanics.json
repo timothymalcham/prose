@@ -1,0 +1,130 @@
+[
+  {
+    "case_id": "dup_simple",
+    "text": "She crossed the the wooden bridge before dusk settled over the valley.",
+    "expected_kinds": {
+      "duplicate_token": 1
+    },
+    "note": "Immediate accidental duplicate determiner."
+  },
+  {
+    "case_id": "dup_double",
+    "text": "The sentry watched from from the tower while iron gates closed in in the courtyard.",
+    "expected_kinds": {
+      "duplicate_token": 2
+    },
+    "note": "Two separate accidental duplicate words."
+  },
+  {
+    "case_id": "punct_double_comma",
+    "text": "He paused near the archway,, listening for boots on the wet cobbles.",
+    "expected_kinds": {
+      "malformed_punctuation": 1
+    },
+    "note": "Doubled comma."
+  },
+  {
+    "case_id": "punct_unmatched_paren",
+    "text": "The treatise cited three regional charters (two from the northern archive without naming the scribe.",
+    "expected_kinds": {
+      "malformed_punctuation": 1
+    },
+    "note": "Unclosed parenthesis."
+  },
+  {
+    "case_id": "punct_space_before",
+    "text": "Mara stepped inside the hall , holding the lantern high.",
+    "expected_kinds": {
+      "malformed_punctuation": 1
+    },
+    "note": "Unexpected space before comma."
+  },
+  {
+    "case_id": "naming_drift_person",
+    "text": "Kaelen drew his cloak tighter around his shoulders. Hours later, Kaelan reached the harbor gate.",
+    "expected_kinds": {
+      "naming_inconsistency": 1
+    },
+    "note": "Edit-distance-1 character name drift."
+  },
+  {
+    "case_id": "naming_drift_place",
+    "text": "Merchants sailed from Aldermere at dawn. By winter, Aldermare had frozen solid.",
+    "expected_kinds": {
+      "naming_inconsistency": 1
+    },
+    "note": "Edit-distance-1 place name drift."
+  },
+  {
+    "case_id": "agree_pronoun_plural",
+    "text": "They was crossing the ridge when the fog lifted.",
+    "expected_kinds": {
+      "agreement_mismatch": 1
+    },
+    "note": "Plural pronoun with singular auxiliary."
+  },
+  {
+    "case_id": "agree_pronoun_singular",
+    "text": "He were carrying the sealed ledger across the courtyard.",
+    "expected_kinds": {
+      "agreement_mismatch": 1
+    },
+    "note": "Singular pronoun with plural auxiliary."
+  },
+  {
+    "case_id": "agree_noun_plural",
+    "text": "The lanterns flickers along the wet stone parapet.",
+    "expected_kinds": {
+      "agreement_mismatch": 1
+    },
+    "note": "Plural noun subject with 3sg verb."
+  },
+  {
+    "case_id": "ctrl_legit_had_had",
+    "text": "She realized that he had had enough time to finish the draft.",
+    "expected_kinds": {},
+    "note": "Legitimate 'had had' reduplication."
+  },
+  {
+    "case_id": "ctrl_legit_that_that",
+    "text": "The historian argued that that treaty lacked parliamentary ratification.",
+    "expected_kinds": {},
+    "note": "Legitimate 'that that' complementizer + demonstrative."
+  },
+  {
+    "case_id": "ctrl_coordinated_subject",
+    "text": "Mara and Kaelen were waiting beside the locked timber gate.",
+    "expected_kinds": {},
+    "note": "Coordinated singular subjects taking plural auxiliary."
+  },
+  {
+    "case_id": "ctrl_collective_and_uncountable",
+    "text": "The news was unsettling, and the people were gathering near the fountain.",
+    "expected_kinds": {},
+    "note": "'news' (singular) and 'people' (plural) must not false-positive."
+  },
+  {
+    "case_id": "ctrl_dialogue_colloquial",
+    "text": "\"They was already gone by sunrise,\" the ferryman muttered. \"He were never coming back.\"",
+    "expected_kinds": {},
+    "note": "Non-standard grammar inside quoted dialogue must not be policed."
+  },
+  {
+    "case_id": "ctrl_clean_academic",
+    "text": "Provincial magistrates maintained detailed tax ledgers (spanning forty years) and submitted annual summaries to the ministry.",
+    "expected_kinds": {},
+    "note": "Balanced parentheses and formal academic syntax."
+  },
+  {
+    "case_id": "ctrl_distinct_short_names",
+    "text": "Sara spoke with Tara outside the library while Mark waited near Mary.",
+    "expected_kinds": {},
+    "note": "Short distinct real names (<5 chars) should not trigger false naming drift."
+  },
+  {
+    "case_id": "ctrl_ellipses_and_modals",
+    "text": "He could walk all night... They might reach the river before dawn.",
+    "expected_kinds": {},
+    "note": "Modal auxiliaries and ellipses."
+  }
+]

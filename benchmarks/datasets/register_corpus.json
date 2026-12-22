@@ -1,0 +1,82 @@
+[
+  {
+    "sample_id": "acad_1",
+    "register_label": "academic_history",
+    "text": "The reorganization of seventeenth-century fiscal institutions produced enduring transformations in provincial administration. According to municipal archival ledgers, regional magistrates increasingly relied upon statutory taxation decrees rather than customary feudal obligations."
+  },
+  {
+    "sample_id": "acad_2",
+    "register_label": "academic_history",
+    "text": "Consequently, historians have contended that centralization progressed unevenly across maritime borderlands. Empirical correspondence demonstrates that autonomous merchant guilds negotiated substantial exemptions through protracted jurisdictional petitions."
+  },
+  {
+    "sample_id": "acad_3",
+    "register_label": "academic_history",
+    "text": "Furthermore, the institutionalization of bureaucratic record-keeping altered constitutional relations between metropolitan ministries and provincial courts. Nevertheless, administrative standardization remained constrained by seasonal communication delays and conflicting royal charters."
+  },
+  {
+    "sample_id": "acad_4",
+    "register_label": "academic_history",
+    "text": "Historiographical scholarship regarding early modern agrarian reform highlights the persistence of communal tenure arrangements. Archival testimony corroborates that village assemblies contested enclosure statutes through collective litigation."
+  },
+  {
+    "sample_id": "tech_1",
+    "register_label": "technical",
+    "text": "Distributed storage engines achieve fault tolerance by replicating write-ahead logs across independent failure domains. When a primary node becomes unreachable, the consensus protocol elects a replacement leader before resuming client transactions."
+  },
+  {
+    "sample_id": "tech_2",
+    "register_label": "technical",
+    "text": "To minimize tail latency during peak throughput, connection pools maintain pre-authenticated sockets and enforce bounded queue limits. If upstream utilization exceeds the configured threshold, circuit breakers shed excess traffic cleanly."
+  },
+  {
+    "sample_id": "tech_3",
+    "register_label": "technical",
+    "text": "Vectorized execution pipelines process columnar memory blocks in tight cache-friendly loops rather than evaluating individual rows sequentially. Consequently, analytical aggregation queries reduce branch mispredictions and memory bandwidth overhead."
+  },
+  {
+    "sample_id": "tech_4",
+    "register_label": "technical",
+    "text": "Schema migrations should remain backward-compatible across rolling deployments so that older application instances continue reading active tables without runtime serialization errors. Therefore, destructive column removals require a two-phase release sequence."
+  },
+  {
+    "sample_id": "lit_1",
+    "register_label": "literary",
+    "text": "Along the salt-stained parapet, late autumn light fell obliquely across the cistern, turning the rainwater the pale amber of old varnish. She stood without speaking, listening to the slow creak of the cedar shutters as the wind shifted inland from the shoals."
+  },
+  {
+    "sample_id": "lit_2",
+    "register_label": "literary",
+    "text": "Memory rarely returns whole; it arrives instead in weather and small fractures\u2014the smell of wet wool beside a coal grate, a chipped saucer left on the sill, the hesitation in a father's stride along a darkened corridor."
+  },
+  {
+    "sample_id": "lit_3",
+    "register_label": "literary",
+    "text": "All afternoon the orchard held the damp quiet that precedes frost. Beyond the stone boundary wall, a single cart moved slowly down the sunken lane, its iron rims grinding gravel into dust while crows settled along the bare walnut boughs."
+  },
+  {
+    "sample_id": "lit_4",
+    "register_label": "literary",
+    "text": "He folded the letter twice until the crease softened into flannel, wondering how many winters could pass before a house stopped echoing with the cadence of the people who had abandoned it."
+  },
+  {
+    "sample_id": "ya_1",
+    "register_label": "ya_action_dialogue",
+    "text": "\"Don't look down!\" Mara yelled as the rope bridge swayed. \"Just grab the rail and run!\" Kaelen leaped over a missing plank. Arrows hissed past his shoulder. \"I'm right behind you!\" he shouted."
+  },
+  {
+    "sample_id": "ya_2",
+    "register_label": "ya_action_dialogue",
+    "text": "\"You're kidding me,\" Jonah muttered, staring at the locked iron vault. \"We don't have time for another riddle!\" Tessa shoved the lantern into his hands. \"Then stop complaining and hold this light steady!\""
+  },
+  {
+    "sample_id": "ya_3",
+    "register_label": "ya_action_dialogue",
+    "text": "Boots pounded up the narrow stairwell behind them. \"Left!\" Elena snapped. \"No, wait\u2014they're blocking the courtyard!\" She kicked open the cellar latch and dropped into the dark tunnel without thinking twice."
+  },
+  {
+    "sample_id": "ya_4",
+    "register_label": "ya_action_dialogue",
+    "text": "\"Did you hear that?\" Sam whispered, freezing near the pine fence. \"I think the hounds found our trail.\" Maya pulled her dagger free. \"Stay close. We'll cross the creek before they catch up.\""
+  }
+]

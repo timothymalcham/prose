@@ -1,0 +1,52 @@
+[
+  {
+    "case_id": "coh_1",
+    "text": "The lighthouse keeper climbed the narrow iron staircase before dusk. At the top of the staircase, the keeper trimmed the brass wick and lit the oil lantern. Soon the lantern cast a steady beam across the rocky harbor.",
+    "is_coherent": true
+  },
+  {
+    "case_id": "coh_2",
+    "text": "Provincial magistrates compiled detailed taxation ledgers throughout the seventeenth century. These taxation ledgers recorded grain levies collected from neighboring parishes. Because the parishes often disputed the levies, the magistrates kept duplicate copies in stone vaults.",
+    "is_coherent": true
+  },
+  {
+    "case_id": "coh_3",
+    "text": "Mara unfolded the coastal chart across the cedar table. The chart marked three submerged reefs outside the harbor mouth. Studying those reefs, Mara traced a narrow channel through the shoals.",
+    "is_coherent": true
+  },
+  {
+    "case_id": "coh_4",
+    "text": "Alpine glaciers retreat rapidly when summer temperatures remain above freezing. As the glaciers shrink, meltwater rivers carry heavier sediment loads into valley reservoirs. Engineers monitor those reservoirs to protect seasonal irrigation canals.",
+    "is_coherent": true
+  },
+  {
+    "case_id": "coh_5",
+    "text": "The violinist tuned her instrument quietly in the timber rehearsal room. Once the instrument held pitch, the ensemble began the slow opening passage. That opening passage established the somber tempo for the entire quartet.",
+    "is_coherent": true
+  },
+  {
+    "case_id": "incoh_1",
+    "text": "The lighthouse keeper climbed the narrow iron staircase before dusk. Parliamentary treaties regulated wool exports across northern ports. Purple orchids require humid bark mixtures during winter dormancy.",
+    "is_coherent": false
+  },
+  {
+    "case_id": "incoh_2",
+    "text": "Provincial magistrates compiled detailed taxation ledgers throughout the century. A copper kettle hissed beside the campsite fire. Telescopes mounted on desert ridges reduce atmospheric distortion.",
+    "is_coherent": false
+  },
+  {
+    "case_id": "incoh_3",
+    "text": "Mara unfolded the coastal chart across the cedar table. Volcanic basalt cools into hexagonal columns near ancient ridges. Violin bows traditionally use bleached horsehair tightened with rosin.",
+    "is_coherent": false
+  },
+  {
+    "case_id": "incoh_4",
+    "text": "Alpine glaciers retreat rapidly when summer temperatures stay warm. Medieval bakers stamped bread loaves with guild marks. Submarines rely on sonar pulses inside abyssal trenches.",
+    "is_coherent": false
+  },
+  {
+    "case_id": "incoh_5",
+    "text": "The violinist tuned her instrument quietly in the rehearsal room. Cargo cranes unload steel containers along tidal piers. Fossilized ferns preserve ancient Permian forest canopies.",
+    "is_coherent": false
+  }
+]

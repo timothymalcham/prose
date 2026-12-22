@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "BenchmarkResult": {
+      "description": "Structured result for one validation dimension or adversarial audit.",
+      "properties": {
+        "suite_name": {
+          "title": "Suite Name",
+          "type": "string"
+        },
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sample_count": {
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/MetricCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "metrics": {
+          "additionalProperties": true,
+          "title": "Metrics",
+          "type": "object"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/CaseDiagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "suite_name",
+        "dimension",
+        "description",
+        "sample_count",
+        "duration_seconds",
+        "passed"
+      ],
+      "title": "BenchmarkResult",
+      "type": "object"
+    },
+    "CaseDiagnostic": {
+      "description": "Detailed diagnostic record for a single benchmark example.",
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "expected": {
+          "additionalProperties": true,
+          "title": "Expected",
+          "type": "object"
+        },
+        "observed": {
+          "additionalProperties": true,
+          "title": "Observed",
+          "type": "object"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "passed"
+      ],
+      "title": "CaseDiagnostic",
+      "type": "object"
+    },
+    "MetricCheck": {
+      "description": "A single quantitative benchmark metric with an optional pass threshold.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "comparator": {
+          "default": ">=",
+          "title": "Comparator",
+          "type": "string"
+        },
+        "passed": {
+          "default": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "MetricCheck",
+      "type": "object"
+    }
+  },
+  "description": "Aggregate report across all executed benchmarks (preserving per-dimension results).",
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "spacy_model": {
+      "default": "en_core_web_sm",
+      "title": "Spacy Model",
+      "type": "string"
+    },
+    "all_passed": {
+      "title": "All Passed",
+      "type": "boolean"
+    },
+    "total_duration_seconds": {
+      "title": "Total Duration Seconds",
+      "type": "number"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkResult"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "all_passed",
+    "total_duration_seconds"
+  ],
+  "title": "BenchmarkSuiteReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

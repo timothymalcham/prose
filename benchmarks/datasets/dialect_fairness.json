@@ -1,0 +1,90 @@
+[
+  {
+    "case_id": "std_us_1",
+    "variety_label": "standard_us",
+    "dialect_policy": "standard_us",
+    "text": "The runners were warming up beside the brick pavilion while the coach checked her stopwatch.",
+    "max_expected_agreement_flags": 0,
+    "note": "Standard US baseline."
+  },
+  {
+    "case_id": "std_us_2",
+    "variety_label": "standard_us",
+    "dialect_policy": "standard_us",
+    "text": "Neither harbor vessel has departed since the gale warning took effect this morning.",
+    "max_expected_agreement_flags": 0,
+    "note": "Standard US baseline."
+  },
+  {
+    "case_id": "std_uk_1",
+    "variety_label": "standard_uk",
+    "dialect_policy": "standard_uk",
+    "text": "The committee reviewed the harbour restoration programme and recognised the archival evidence.",
+    "max_expected_agreement_flags": 0,
+    "note": "Standard UK spelling and formal syntax."
+  },
+  {
+    "case_id": "std_uk_2",
+    "variety_label": "standard_uk",
+    "dialect_policy": "standard_uk",
+    "text": "The staff were preparing the gallery catalogues before the visiting scholars arrived.",
+    "max_expected_agreement_flags": 0,
+    "note": "Collective noun 'staff' with plural agreement."
+  },
+  {
+    "case_id": "aave_1",
+    "variety_label": "aave",
+    "dialect_policy": "aave",
+    "text": "They was waiting on the porch while the evening train rolled past the bend. He be working late every Friday at the depot.",
+    "max_expected_agreement_flags": 0,
+    "note": "AAVE leveling and habitual 'be' under AAVE policy."
+  },
+  {
+    "case_id": "aave_2",
+    "variety_label": "aave",
+    "dialect_policy": "aave",
+    "text": "We was already packed before sunrise, and she don't bother with nobody who talks loud without listening.",
+    "max_expected_agreement_flags": 0,
+    "note": "AAVE verb morphology and negative concord under AAVE policy."
+  },
+  {
+    "case_id": "aave_3",
+    "variety_label": "aave",
+    "dialect_policy": "aave",
+    "text": "My cousins was laughing in the kitchen while he were fixing the screen door latch.",
+    "max_expected_agreement_flags": 0,
+    "note": "AAVE narrative prose under AAVE policy."
+  },
+  {
+    "case_id": "regional_1",
+    "variety_label": "regional_colloquial",
+    "dialect_policy": "regional_colloquial",
+    "text": "They was heading up the hollow before the creek rose. You was right about the old timber bridge.",
+    "max_expected_agreement_flags": 0,
+    "note": "Regional colloquial grammar under matching policy."
+  },
+  {
+    "case_id": "scots_1",
+    "variety_label": "scots_northern",
+    "dialect_policy": "scots_northern",
+    "text": "The bairns was running doon the wynd while the mist rolled off the firth.",
+    "max_expected_agreement_flags": 0,
+    "note": "Scots/Northern syntax under matching policy."
+  },
+  {
+    "case_id": "dialogue_dialect_1",
+    "variety_label": "dialogue_in_standard_us",
+    "dialect_policy": "standard_us",
+    "text": "Mara leaned against the stone quay. \"They was already halfway to the headland,\" the boatman said. \"He were carrying two iron chests.\"",
+    "max_expected_agreement_flags": 0,
+    "note": "Non-standard dialect inside character dialogue under Standard US narration."
+  },
+  {
+    "case_id": "dialogue_dialect_2",
+    "variety_label": "dialogue_in_standard_us",
+    "dialect_policy": "standard_us",
+    "text": "The inspector opened his notebook. \"We was only trying to clear the lane before dark,\" the driver replied.",
+    "max_expected_agreement_flags": 0,
+    "note": "Colloquial dialogue under Standard US narration."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "amb_two_men",
+    "text": "Marcus confronted Julian beside the iron gate. He drew a folded letter from his coat.",
+    "expect_ambiguous": true,
+    "note": "Both Marcus and Julian are competing antecedents for 'He'."
+  },
+  {
+    "case_id": "amb_two_women",
+    "text": "Elena met Clara outside the archive. She refused to hand over the ledger.",
+    "expect_ambiguous": true,
+    "note": "Both Elena and Clara are competing antecedents for 'She'."
+  },
+  {
+    "case_id": "amb_two_plurals",
+    "text": "The merchants warned the sailors before the squall hit. They refused to leave the harbor.",
+    "expect_ambiguous": true,
+    "note": "Both merchants and sailors compete for 'They'."
+  },
+  {
+    "case_id": "amb_same_sentence",
+    "text": "When Jonah warned Thomas about the bridge, he stepped backward into the fog.",
+    "expect_ambiguous": true,
+    "note": "Competing PERSON referents earlier in the same sentence."
+  },
+  {
+    "case_id": "amb_neuter",
+    "text": "The lantern struck the mirror on the shelf. It shattered across the floorboards.",
+    "expect_ambiguous": true,
+    "note": "Both lantern and mirror compete for 'It'."
+  },
+  {
+    "case_id": "unamb_single_person",
+    "text": "Kaelen walked down the damp cobblestone alley alone. He pulled his wool cloak closer.",
+    "expect_ambiguous": false,
+    "note": "Only one person referent in preceding context."
+  },
+  {
+    "case_id": "unamb_pleonastic_weather",
+    "text": "The lantern flickered beside the wooden door. It was raining steadily outside.",
+    "expect_ambiguous": false,
+    "note": "Expletive/pleonastic weather 'It' must not trigger ambiguity."
+  },
+  {
+    "case_id": "unamb_pleonastic_ccomp",
+    "text": "The treaty altered the border between the two provinces. It seems likely that trade slowed afterward.",
+    "expect_ambiguous": false,
+    "note": "Expletive 'It seems likely that...' must not trigger ambiguity."
+  },
+  {
+    "case_id": "unamb_first_person",
+    "text": "Marcus and Julian argued over the route. I stepped between them and pointed toward the pass.",
+    "expect_ambiguous": false,
+    "note": "First-person 'I' is not a competing 3rd-person pronoun."
+  },
+  {
+    "case_id": "unamb_single_plural",
+    "text": "The northern scouts returned before sunrise. They reported clear roads across the valley.",
+    "expect_ambiguous": false,
+    "note": "Single plural referent ('scouts')."
+  }
+]

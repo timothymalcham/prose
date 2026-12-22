@@ -1,0 +1,2093 @@
+{
+  "$defs": {
+    "AmbiguousPronounInstance": {
+      "properties": {
+        "pronoun": {
+          "title": "Pronoun",
+          "type": "string"
+        },
+        "candidate_antecedents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Antecedents",
+          "type": "array"
+        },
+        "span": {
+          "$ref": "#/$defs/TextSpan"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pronoun",
+        "candidate_antecedents",
+        "span",
+        "confidence"
+      ],
+      "title": "AmbiguousPronounInstance",
+      "type": "object"
+    },
+    "AudienceAge": {
+      "enum": [
+        "children",
+        "middle_grade",
+        "young_adult",
+        "general_adult",
+        "specialist_adult"
+      ],
+      "title": "AudienceAge",
+      "type": "string"
+    },
+    "BaselineComparison": {
+      "description": "Results of all three simultaneous baselines: self, goal, and reference.",
+      "properties": {
+        "self_deltas": {
+          "items": {
+            "$ref": "#/$defs/SelfBaselineDelta"
+          },
+          "title": "Self Deltas",
+          "type": "array"
+        },
+        "goal_assessments": {
+          "items": {
+            "$ref": "#/$defs/GoalFitAssessment"
+          },
+          "title": "Goal Assessments",
+          "type": "array"
+        },
+        "reference_positions": {
+          "items": {
+            "$ref": "#/$defs/ReferenceBandPosition"
+          },
+          "title": "Reference Positions",
+          "type": "array"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Score"
+        },
+        "is_baseline_outlier": {
+          "default": false,
+          "title": "Is Baseline Outlier",
+          "type": "boolean"
+        },
+        "outlier_contributing_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outlier Contributing Features",
+          "type": "array"
+        },
+        "matched_stylistic_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matched Stylistic Mode"
+        },
+        "voice_distance_from_self": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Distance From Self"
+        }
+      },
+      "title": "BaselineComparison",
+      "type": "object"
+    },
+    "CohesionMetrics": {
+      "properties": {
+        "adjacent_lemma_overlap": {
+          "default": 0.0,
+          "title": "Adjacent Lemma Overlap",
+          "type": "number"
+        },
+        "global_lexical_cohesion": {
+          "default": 0.0,
+          "title": "Global Lexical Cohesion",
+          "type": "number"
+        },
+        "entity_continuity_ratio": {
+          "default": 0.0,
+          "title": "Entity Continuity Ratio",
+          "type": "number"
+        },
+        "paragraph_boundary_overlap": {
+          "default": 0.0,
+          "title": "Paragraph Boundary Overlap",
+          "type": "number"
+        },
+        "connective_density_per_100_words": {
+          "default": 0.0,
+          "title": "Connective Density Per 100 Words",
+          "type": "number"
+        },
+        "connective_diversity": {
+          "default": 0.0,
+          "title": "Connective Diversity",
+          "type": "number"
+        },
+        "ambiguous_pronoun_count": {
+          "default": 0,
+          "title": "Ambiguous Pronoun Count",
+          "type": "integer"
+        },
+        "ambiguous_pronoun_rate_per_100_sents": {
+          "default": 0.0,
+          "title": "Ambiguous Pronoun Rate Per 100 Sents",
+          "type": "number"
+        },
+        "ambiguous_pronouns": {
+          "items": {
+            "$ref": "#/$defs/AmbiguousPronounInstance"
+          },
+          "title": "Ambiguous Pronouns",
+          "type": "array"
+        }
+      },
+      "title": "CohesionMetrics",
+      "type": "object"
+    },
+    "CommunicativePurpose": {
+      "enum": [
+        "entertain_immerse",
+        "aesthetic_exploration",
+        "persuade_argue",
+        "inform_explain",
+        "historical_analysis",
+        "reflect_memoir"
+      ],
+      "title": "CommunicativePurpose",
+      "type": "string"
+    },
+    "Conspicuousness": {
+      "description": "Whether prose aims to disappear behind story/argument or draw attention.",
+      "enum": [
+        "transparent",
+        "balanced",
+        "foregrounded"
+      ],
+      "title": "Conspicuousness",
+      "type": "string"
+    },
+    "DialectVariety": {
+      "description": "Explicit dialect policy to avoid mislabeling community grammar as error.",
+      "enum": [
+        "standard_us",
+        "standard_uk",
+        "standard_international",
+        "regional_colloquial",
+        "aave",
+        "scots_northern",
+        "world_english",
+        "constructed_fantasy",
+        "custom"
+      ],
+      "title": "DialectVariety",
+      "type": "string"
+    },
+    "DimensionSnapshot": {
+      "description": "Complete 10-dimension measurement snapshot for a unit of text.",
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/SurfaceMetrics"
+        },
+        "lexical": {
+          "$ref": "#/$defs/LexicalMetrics"
+        },
+        "syntax": {
+          "$ref": "#/$defs/SyntaxMetrics"
+        },
+        "cohesion": {
+          "$ref": "#/$defs/CohesionMetrics"
+        },
+        "discourse": {
+          "$ref": "#/$defs/DiscourseMetrics"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/RhythmMetrics"
+        },
+        "foregrounding": {
+          "$ref": "#/$defs/ForegroundingMetrics"
+        },
+        "narrative": {
+          "$ref": "#/$defs/NarrativeMetrics"
+        },
+        "register_profile": {
+          "$ref": "#/$defs/RegisterMetrics"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceMetrics"
+        }
+      },
+      "title": "DimensionSnapshot",
+      "type": "object"
+    },
+    "DiscourseMetrics": {
+      "properties": {
+        "mean_paragraph_sentences": {
+          "default": 0.0,
+          "title": "Mean Paragraph Sentences",
+          "type": "number"
+        },
+        "mean_paragraph_words": {
+          "default": 0.0,
+          "title": "Mean Paragraph Words",
+          "type": "number"
+        },
+        "paragraph_length_cv": {
+          "default": 0.0,
+          "title": "Paragraph Length Cv",
+          "type": "number"
+        },
+        "explicit_paragraph_transition_ratio": {
+          "default": 0.0,
+          "title": "Explicit Paragraph Transition Ratio",
+          "type": "number"
+        },
+        "causal_connective_rate": {
+          "default": 0.0,
+          "title": "Causal Connective Rate",
+          "type": "number"
+        },
+        "contrastive_connective_rate": {
+          "default": 0.0,
+          "title": "Contrastive Connective Rate",
+          "type": "number"
+        },
+        "additive_connective_rate": {
+          "default": 0.0,
+          "title": "Additive Connective Rate",
+          "type": "number"
+        },
+        "temporal_connective_rate": {
+          "default": 0.0,
+          "title": "Temporal Connective Rate",
+          "type": "number"
+        },
+        "hedging_epistemic_rate": {
+          "default": 0.0,
+          "title": "Hedging Epistemic Rate",
+          "type": "number"
+        },
+        "evidence_citation_marker_rate": {
+          "default": 0.0,
+          "title": "Evidence Citation Marker Rate",
+          "type": "number"
+        },
+        "thematic_progression_continuity": {
+          "default": 0.0,
+          "title": "Thematic Progression Continuity",
+          "type": "number"
+        }
+      },
+      "title": "DiscourseMetrics",
+      "type": "object"
+    },
+    "DocumentMetadata": {
+      "description": "Contextual metadata enabling valid longitudinal and cross-context comparison.",
+      "properties": {
+        "project_id": {
+          "default": "default",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "genre": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Genre"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_function": {
+          "$ref": "#/$defs/TextFunction",
+          "default": "general"
+        },
+        "pov_character": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pov Character"
+        },
+        "narrator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narrator"
+        },
+        "writing_mode": {
+          "$ref": "#/$defs/WritingMode",
+          "default": "draft"
+        },
+        "chapter_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Number"
+        },
+        "section_goal_override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionGoalOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "title": "DocumentMetadata",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "description": "Degree and source of evidential constraint for an observation.",
+      "enum": [
+        "high_constraint",
+        "strong_empirical_tendency",
+        "goal_conditioned_convention",
+        "voice_bearing_aesthetic",
+        "weak_or_contested"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    },
+    "EvidenceSignal": {
+      "description": "Individual factor contributing to intentionality adjudication.",
+      "properties": {
+        "factor": {
+          "title": "Factor",
+          "type": "string"
+        },
+        "direction": {
+          "title": "Direction",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "direction",
+        "weight",
+        "detail"
+      ],
+      "title": "EvidenceSignal",
+      "type": "object"
+    },
+    "FeatureEvolution": {
+      "description": "Longitudinal trajectory of a single feature for a writer.",
+      "properties": {
+        "feature_key": {
+          "title": "Feature Key",
+          "type": "string"
+        },
+        "trajectory_label": {
+          "$ref": "#/$defs/FeatureTrajectoryLabel"
+        },
+        "sample_count": {
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "current_value": {
+          "title": "Current Value",
+          "type": "number"
+        },
+        "historical_median": {
+          "title": "Historical Median",
+          "type": "number"
+        },
+        "historical_iqr": {
+          "title": "Historical Iqr",
+          "type": "number"
+        },
+        "trend_slope": {
+          "default": 0.0,
+          "title": "Trend Slope",
+          "type": "number"
+        },
+        "trend_spearman_r": {
+          "default": 0.0,
+          "title": "Trend Spearman R",
+          "type": "number"
+        },
+        "change_point_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Change Point Indices",
+          "type": "array"
+        },
+        "by_context_medians": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "By Context Medians",
+          "type": "object"
+        },
+        "interpretation": {
+          "default": "",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_key",
+        "trajectory_label",
+        "sample_count",
+        "current_value",
+        "historical_median",
+        "historical_iqr"
+      ],
+      "title": "FeatureEvolution",
+      "type": "object"
+    },
+    "FeatureTrajectoryLabel": {
+      "description": "Longitudinal interpretation of how a stylistic feature behaves for a writer.",
+      "enum": [
+        "stable_signature",
+        "controlled_range",
+        "recent_experiment",
+        "possible_regression",
+        "insufficient_data"
+      ],
+      "title": "FeatureTrajectoryLabel",
+      "type": "string"
+    },
+    "ForegroundingMetrics": {
+      "properties": {
+        "unusual_collocation_rate": {
+          "default": 0.0,
+          "title": "Unusual Collocation Rate",
+          "type": "number"
+        },
+        "polysyndeton_count": {
+          "default": 0,
+          "title": "Polysyndeton Count",
+          "type": "integer"
+        },
+        "sentence_initial_conjunction_ratio": {
+          "default": 0.0,
+          "title": "Sentence Initial Conjunction Ratio",
+          "type": "number"
+        },
+        "marked_inversion_count": {
+          "default": 0,
+          "title": "Marked Inversion Count",
+          "type": "integer"
+        },
+        "recurring_motif_count": {
+          "default": 0,
+          "title": "Recurring Motif Count",
+          "type": "integer"
+        },
+        "recurring_motifs": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Recurring Motifs",
+          "type": "object"
+        },
+        "foregrounding_density": {
+          "default": 0.0,
+          "title": "Foregrounding Density",
+          "type": "number"
+        },
+        "notable_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Notable Spans",
+          "type": "array"
+        }
+      },
+      "title": "ForegroundingMetrics",
+      "type": "object"
+    },
+    "Genre": {
+      "enum": [
+        "ya_fantasy",
+        "adult_fantasy",
+        "literary_fiction",
+        "middle_grade",
+        "thriller_mystery",
+        "sci_fi",
+        "historical_fiction",
+        "academic_history",
+        "academic_general",
+        "technical_nonfiction",
+        "personal_essay",
+        "journalism",
+        "general_fiction",
+        "general_nonfiction"
+      ],
+      "title": "Genre",
+      "type": "string"
+    },
+    "GoalFitAssessment": {
+      "properties": {
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "goal_aspect": {
+          "title": "Goal Aspect",
+          "type": "string"
+        },
+        "alignment": {
+          "title": "Alignment",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "measured": {
+          "additionalProperties": true,
+          "title": "Measured",
+          "type": "object"
+        }
+      },
+      "required": [
+        "dimension",
+        "goal_aspect",
+        "alignment",
+        "detail"
+      ],
+      "title": "GoalFitAssessment",
+      "type": "object"
+    },
+    "HierarchicalAnalysis": {
+      "description": "Multi-level textual measurements: sentence -> paragraph -> section -> document.",
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/DimensionSnapshot"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/SectionAnalysis"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/ParagraphProfile"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "sentences": {
+          "items": {
+            "$ref": "#/$defs/SentenceProfile"
+          },
+          "title": "Sentences",
+          "type": "array"
+        },
+        "dialogue_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "narration_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionSnapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "title": "HierarchicalAnalysis",
+      "type": "object"
+    },
+    "IntentionalityVerdict": {
+      "description": "Adjudicated judgment of whether a pattern appears unintended or deliberate.",
+      "enum": [
+        "likely_unintended",
+        "intentional",
+        "uncertain"
+      ],
+      "title": "IntentionalityVerdict",
+      "type": "string"
+    },
+    "LexicalMetrics": {
+      "properties": {
+        "unique_lemma_count": {
+          "default": 0,
+          "title": "Unique Lemma Count",
+          "type": "integer"
+        },
+        "type_token_ratio": {
+          "default": 0.0,
+          "title": "Type Token Ratio",
+          "type": "number"
+        },
+        "mattr": {
+          "default": 0.0,
+          "title": "Mattr",
+          "type": "number"
+        },
+        "mtld": {
+          "default": 0.0,
+          "title": "Mtld",
+          "type": "number"
+        },
+        "mean_word_length": {
+          "default": 0.0,
+          "title": "Mean Word Length",
+          "type": "number"
+        },
+        "mean_frequency_rank_proxy": {
+          "default": 0.0,
+          "title": "Mean Frequency Rank Proxy",
+          "type": "number"
+        },
+        "rare_content_word_ratio": {
+          "default": 0.0,
+          "title": "Rare Content Word Ratio",
+          "type": "number"
+        },
+        "function_word_ratio": {
+          "default": 0.0,
+          "title": "Function Word Ratio",
+          "type": "number"
+        },
+        "content_word_density": {
+          "default": 0.0,
+          "title": "Content Word Density",
+          "type": "number"
+        },
+        "abstract_suffix_ratio": {
+          "default": 0.0,
+          "title": "Abstract Suffix Ratio",
+          "type": "number"
+        },
+        "concreteness_proxy": {
+          "default": 0.0,
+          "title": "Concreteness Proxy",
+          "type": "number"
+        },
+        "terminology_concentration": {
+          "default": 0.0,
+          "title": "Terminology Concentration",
+          "type": "number"
+        },
+        "local_lemma_repetition_rate": {
+          "default": 0.0,
+          "title": "Local Lemma Repetition Rate",
+          "type": "number"
+        },
+        "top_repeated_lemmas": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Top Repeated Lemmas",
+          "type": "object"
+        },
+        "repeated_lemma_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Repeated Lemma Spans",
+          "type": "array"
+        }
+      },
+      "title": "LexicalMetrics",
+      "type": "object"
+    },
+    "MeasurementBoundaries": {
+      "description": "Explicit statement of what the engine can and cannot claim.",
+      "properties": {
+        "can_measure": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Can Measure",
+          "type": "array"
+        },
+        "cannot_determine": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cannot Determine",
+          "type": "array"
+        }
+      },
+      "title": "MeasurementBoundaries",
+      "type": "object"
+    },
+    "NarrativeDistance": {
+      "enum": [
+        "close_intimate",
+        "moderate",
+        "distant_omniscient",
+        "impersonal_analytical"
+      ],
+      "title": "NarrativeDistance",
+      "type": "string"
+    },
+    "NarrativeMetrics": {
+      "properties": {
+        "dialogue_char_ratio": {
+          "default": 0.0,
+          "title": "Dialogue Char Ratio",
+          "type": "number"
+        },
+        "dialogue_sentence_ratio": {
+          "default": 0.0,
+          "title": "Dialogue Sentence Ratio",
+          "type": "number"
+        },
+        "past_tense_ratio": {
+          "default": 0.0,
+          "title": "Past Tense Ratio",
+          "type": "number"
+        },
+        "present_tense_ratio": {
+          "default": 0.0,
+          "title": "Present Tense Ratio",
+          "type": "number"
+        },
+        "progressive_aspect_ratio": {
+          "default": 0.0,
+          "title": "Progressive Aspect Ratio",
+          "type": "number"
+        },
+        "first_person_ratio": {
+          "default": 0.0,
+          "title": "First Person Ratio",
+          "type": "number"
+        },
+        "second_person_ratio": {
+          "default": 0.0,
+          "title": "Second Person Ratio",
+          "type": "number"
+        },
+        "third_person_ratio": {
+          "default": 0.0,
+          "title": "Third Person Ratio",
+          "type": "number"
+        },
+        "action_verb_ratio": {
+          "default": 0.0,
+          "title": "Action Verb Ratio",
+          "type": "number"
+        },
+        "stative_copula_ratio": {
+          "default": 0.0,
+          "title": "Stative Copula Ratio",
+          "type": "number"
+        },
+        "modifier_to_verb_ratio": {
+          "default": 0.0,
+          "title": "Modifier To Verb Ratio",
+          "type": "number"
+        }
+      },
+      "title": "NarrativeMetrics",
+      "type": "object"
+    },
+    "Observation": {
+      "description": "A single evidenced, non-generative observation rendered for the writer.\n\nNever collapses prose into a scalar quality score; always preserves the\nevidence class, intentionality verdict, confidence, concrete spans, and\nstylistic tradeoffs.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "dimension": {
+          "title": "Dimension",
+          "type": "string"
+        },
+        "pattern_key": {
+          "title": "Pattern Key",
+          "type": "string"
+        },
+        "evidence_class": {
+          "$ref": "#/$defs/EvidenceClass"
+        },
+        "intentionality": {
+          "$ref": "#/$defs/IntentionalityVerdict"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "tradeoffs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tradeoffs",
+          "type": "array"
+        },
+        "evidence_signals": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSignal"
+          },
+          "title": "Evidence Signals",
+          "type": "array"
+        },
+        "measured_values": {
+          "additionalProperties": true,
+          "title": "Measured Values",
+          "type": "object"
+        },
+        "baseline_context": {
+          "additionalProperties": true,
+          "title": "Baseline Context",
+          "type": "object"
+        },
+        "spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Spans",
+          "type": "array"
+        },
+        "abstained": {
+          "default": false,
+          "title": "Abstained",
+          "type": "boolean"
+        },
+        "abstention_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abstention Reason"
+        },
+        "protected_by_writer": {
+          "default": false,
+          "title": "Protected By Writer",
+          "type": "boolean"
+        },
+        "priority_score": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Priority Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "dimension",
+        "pattern_key",
+        "evidence_class",
+        "intentionality",
+        "confidence",
+        "title",
+        "summary"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "PacePreference": {
+      "enum": [
+        "fast",
+        "balanced",
+        "measured",
+        "deliberately_slow"
+      ],
+      "title": "PacePreference",
+      "type": "string"
+    },
+    "ParagraphProfile": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "start_char": {
+          "title": "Start Char",
+          "type": "integer"
+        },
+        "end_char": {
+          "title": "End Char",
+          "type": "integer"
+        },
+        "word_count": {
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "sentence_count": {
+          "title": "Sentence Count",
+          "type": "integer"
+        },
+        "mean_sentence_length": {
+          "title": "Mean Sentence Length",
+          "type": "number"
+        },
+        "mean_dependency_distance": {
+          "title": "Mean Dependency Distance",
+          "type": "number"
+        },
+        "dialogue_ratio": {
+          "title": "Dialogue Ratio",
+          "type": "number"
+        },
+        "fragment_count": {
+          "title": "Fragment Count",
+          "type": "integer"
+        },
+        "informational_density": {
+          "title": "Informational Density",
+          "type": "number"
+        }
+      },
+      "required": [
+        "index",
+        "start_char",
+        "end_char",
+        "word_count",
+        "sentence_count",
+        "mean_sentence_length",
+        "mean_dependency_distance",
+        "dialogue_ratio",
+        "fragment_count",
+        "informational_density"
+      ],
+      "title": "ParagraphProfile",
+      "type": "object"
+    },
+    "ProtectedFeature": {
+      "description": "A stylistic feature the writer explicitly protects from normalization.",
+      "properties": {
+        "feature_key": {
+          "title": "Feature Key",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "scope": {
+          "default": "global",
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_key",
+        "reason"
+      ],
+      "title": "ProtectedFeature",
+      "type": "object"
+    },
+    "ReadingExpertise": {
+      "enum": [
+        "accessible",
+        "general",
+        "experienced_genre",
+        "literary_advanced",
+        "academic_specialist"
+      ],
+      "title": "ReadingExpertise",
+      "type": "string"
+    },
+    "ReferenceBandPosition": {
+      "properties": {
+        "feature_key": {
+          "title": "Feature Key",
+          "type": "string"
+        },
+        "current_value": {
+          "title": "Current Value",
+          "type": "number"
+        },
+        "reference_genre": {
+          "title": "Reference Genre",
+          "type": "string"
+        },
+        "band_low": {
+          "title": "Band Low",
+          "type": "number"
+        },
+        "typical_low": {
+          "title": "Typical Low",
+          "type": "number"
+        },
+        "typical_high": {
+          "title": "Typical High",
+          "type": "number"
+        },
+        "band_high": {
+          "title": "Band High",
+          "type": "number"
+        },
+        "position": {
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_key",
+        "current_value",
+        "reference_genre",
+        "band_low",
+        "typical_low",
+        "typical_high",
+        "band_high",
+        "position"
+      ],
+      "title": "ReferenceBandPosition",
+      "type": "object"
+    },
+    "RegisterMetrics": {
+      "description": "Biber-inspired multidimensional register coordinates (interpretable z-like axes).",
+      "properties": {
+        "informational_vs_involved": {
+          "default": 0.0,
+          "title": "Informational Vs Involved",
+          "type": "number"
+        },
+        "narrative_vs_expository": {
+          "default": 0.0,
+          "title": "Narrative Vs Expository",
+          "type": "number"
+        },
+        "explicit_vs_situated": {
+          "default": 0.0,
+          "title": "Explicit Vs Situated",
+          "type": "number"
+        },
+        "abstract_vs_concrete": {
+          "default": 0.0,
+          "title": "Abstract Vs Concrete",
+          "type": "number"
+        },
+        "nominalization_per_100_words": {
+          "default": 0.0,
+          "title": "Nominalization Per 100 Words",
+          "type": "number"
+        },
+        "contraction_per_100_words": {
+          "default": 0.0,
+          "title": "Contraction Per 100 Words",
+          "type": "number"
+        },
+        "question_exclamation_ratio": {
+          "default": 0.0,
+          "title": "Question Exclamation Ratio",
+          "type": "number"
+        }
+      },
+      "title": "RegisterMetrics",
+      "type": "object"
+    },
+    "RegisterPeriod": {
+      "enum": [
+        "contemporary",
+        "lightly_historical",
+        "historical_archaic",
+        "formal_timeless"
+      ],
+      "title": "RegisterPeriod",
+      "type": "string"
+    },
+    "RhythmMetrics": {
+      "properties": {
+        "sentence_length_cv": {
+          "default": 0.0,
+          "title": "Sentence Length Cv",
+          "type": "number"
+        },
+        "sentence_length_autocorrelation": {
+          "default": 0.0,
+          "title": "Sentence Length Autocorrelation",
+          "type": "number"
+        },
+        "short_sentence_ratio": {
+          "default": 0.0,
+          "title": "Short Sentence Ratio",
+          "type": "number"
+        },
+        "long_sentence_ratio": {
+          "default": 0.0,
+          "title": "Long Sentence Ratio",
+          "type": "number"
+        },
+        "mean_words_between_punctuation": {
+          "default": 0.0,
+          "title": "Mean Words Between Punctuation",
+          "type": "number"
+        },
+        "mean_syllables_per_word": {
+          "default": 0.0,
+          "title": "Mean Syllables Per Word",
+          "type": "number"
+        },
+        "polysyllabic_word_ratio": {
+          "default": 0.0,
+          "title": "Polysyllabic Word Ratio",
+          "type": "number"
+        },
+        "parallelism_anaphora_count": {
+          "default": 0,
+          "title": "Parallelism Anaphora Count",
+          "type": "integer"
+        },
+        "parallelism_ratio": {
+          "default": 0.0,
+          "title": "Parallelism Ratio",
+          "type": "number"
+        },
+        "sentence_length_sequence": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sentence Length Sequence",
+          "type": "array"
+        },
+        "parallel_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Parallel Spans",
+          "type": "array"
+        }
+      },
+      "title": "RhythmMetrics",
+      "type": "object"
+    },
+    "SectionAnalysis": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "text_function": {
+          "title": "Text Function",
+          "type": "string"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/DimensionSnapshot"
+        },
+        "assigned_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned Mode"
+        }
+      },
+      "required": [
+        "index",
+        "title",
+        "text_function",
+        "snapshot"
+      ],
+      "title": "SectionAnalysis",
+      "type": "object"
+    },
+    "SectionGoalOverride": {
+      "description": "Optional scene/chapter-level modulation of a writer's overall goals.",
+      "properties": {
+        "pace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PacePreference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conspicuousness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Conspicuousness"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exposition_tolerance": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exposition Tolerance"
+        },
+        "ambiguity_tolerance": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ambiguity Tolerance"
+        },
+        "dialect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DialectVariety"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_function": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextFunction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "SectionGoalOverride",
+      "type": "object"
+    },
+    "SelfBaselineDelta": {
+      "properties": {
+        "feature_key": {
+          "title": "Feature Key",
+          "type": "string"
+        },
+        "current_value": {
+          "title": "Current Value",
+          "type": "number"
+        },
+        "writer_median": {
+          "title": "Writer Median",
+          "type": "number"
+        },
+        "writer_iqr": {
+          "title": "Writer Iqr",
+          "type": "number"
+        },
+        "robust_z": {
+          "title": "Robust Z",
+          "type": "number"
+        },
+        "percentile": {
+          "title": "Percentile",
+          "type": "number"
+        },
+        "context_scope": {
+          "title": "Context Scope",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_key",
+        "current_value",
+        "writer_median",
+        "writer_iqr",
+        "robust_z",
+        "percentile",
+        "context_scope",
+        "status"
+      ],
+      "title": "SelfBaselineDelta",
+      "type": "object"
+    },
+    "SentenceProfile": {
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "paragraph_index": {
+          "title": "Paragraph Index",
+          "type": "integer"
+        },
+        "start_char": {
+          "title": "Start Char",
+          "type": "integer"
+        },
+        "end_char": {
+          "title": "End Char",
+          "type": "integer"
+        },
+        "word_count": {
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "dependency_distance": {
+          "title": "Dependency Distance",
+          "type": "number"
+        },
+        "parse_depth": {
+          "title": "Parse Depth",
+          "type": "integer"
+        },
+        "clause_count": {
+          "title": "Clause Count",
+          "type": "integer"
+        },
+        "is_fragment": {
+          "title": "Is Fragment",
+          "type": "boolean"
+        },
+        "is_dialogue": {
+          "title": "Is Dialogue",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "index",
+        "paragraph_index",
+        "start_char",
+        "end_char",
+        "word_count",
+        "dependency_distance",
+        "parse_depth",
+        "clause_count",
+        "is_fragment",
+        "is_dialogue"
+      ],
+      "title": "SentenceProfile",
+      "type": "object"
+    },
+    "SurfaceIssueInstance": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/TextSpan"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "dialect_sensitive": {
+          "default": false,
+          "title": "Dialect Sensitive",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "detail",
+        "span",
+        "confidence"
+      ],
+      "title": "SurfaceIssueInstance",
+      "type": "object"
+    },
+    "SurfaceMetrics": {
+      "properties": {
+        "word_count": {
+          "default": 0,
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "sentence_count": {
+          "default": 0,
+          "title": "Sentence Count",
+          "type": "integer"
+        },
+        "paragraph_count": {
+          "default": 0,
+          "title": "Paragraph Count",
+          "type": "integer"
+        },
+        "duplicate_word_count": {
+          "default": 0,
+          "title": "Duplicate Word Count",
+          "type": "integer"
+        },
+        "malformed_punctuation_count": {
+          "default": 0,
+          "title": "Malformed Punctuation Count",
+          "type": "integer"
+        },
+        "naming_inconsistency_count": {
+          "default": 0,
+          "title": "Naming Inconsistency Count",
+          "type": "integer"
+        },
+        "agreement_mismatch_count": {
+          "default": 0,
+          "title": "Agreement Mismatch Count",
+          "type": "integer"
+        },
+        "total_surface_flags_per_1k_words": {
+          "default": 0.0,
+          "title": "Total Surface Flags Per 1K Words",
+          "type": "number"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/SurfaceIssueInstance"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "title": "SurfaceMetrics",
+      "type": "object"
+    },
+    "SyntaxMetrics": {
+      "properties": {
+        "mean_sentence_length": {
+          "default": 0.0,
+          "title": "Mean Sentence Length",
+          "type": "number"
+        },
+        "median_sentence_length": {
+          "default": 0.0,
+          "title": "Median Sentence Length",
+          "type": "number"
+        },
+        "sentence_length_iqr": {
+          "default": 0.0,
+          "title": "Sentence Length Iqr",
+          "type": "number"
+        },
+        "sentence_length_p90": {
+          "default": 0.0,
+          "title": "Sentence Length P90",
+          "type": "number"
+        },
+        "mean_dependency_distance": {
+          "default": 0.0,
+          "title": "Mean Dependency Distance",
+          "type": "number"
+        },
+        "max_dependency_distance": {
+          "default": 0.0,
+          "title": "Max Dependency Distance",
+          "type": "number"
+        },
+        "mean_parse_tree_depth": {
+          "default": 0.0,
+          "title": "Mean Parse Tree Depth",
+          "type": "number"
+        },
+        "subordination_ratio": {
+          "default": 0.0,
+          "title": "Subordination Ratio",
+          "type": "number"
+        },
+        "coordination_ratio": {
+          "default": 0.0,
+          "title": "Coordination Ratio",
+          "type": "number"
+        },
+        "clauses_per_sentence": {
+          "default": 0.0,
+          "title": "Clauses Per Sentence",
+          "type": "number"
+        },
+        "embedded_heavy_sentence_ratio": {
+          "default": 0.0,
+          "title": "Embedded Heavy Sentence Ratio",
+          "type": "number"
+        },
+        "mean_noun_phrase_length": {
+          "default": 0.0,
+          "title": "Mean Noun Phrase Length",
+          "type": "number"
+        },
+        "complex_noun_phrase_ratio": {
+          "default": 0.0,
+          "title": "Complex Noun Phrase Ratio",
+          "type": "number"
+        },
+        "passive_voice_ratio": {
+          "default": 0.0,
+          "title": "Passive Voice Ratio",
+          "type": "number"
+        },
+        "fragment_count": {
+          "default": 0,
+          "title": "Fragment Count",
+          "type": "integer"
+        },
+        "fragment_ratio": {
+          "default": 0.0,
+          "title": "Fragment Ratio",
+          "type": "number"
+        },
+        "fragment_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Fragment Spans",
+          "type": "array"
+        },
+        "heavy_embedding_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Heavy Embedding Spans",
+          "type": "array"
+        },
+        "complex_np_spans": {
+          "items": {
+            "$ref": "#/$defs/TextSpan"
+          },
+          "title": "Complex Np Spans",
+          "type": "array"
+        }
+      },
+      "title": "SyntaxMetrics",
+      "type": "object"
+    },
+    "TextFunction": {
+      "description": "Local communicative role of a scene, chapter, or passage.",
+      "enum": [
+        "general",
+        "action",
+        "reflection",
+        "exposition",
+        "dialogue_heavy",
+        "interior_monologue",
+        "argument",
+        "evidence_analysis",
+        "description",
+        "transition"
+      ],
+      "title": "TextFunction",
+      "type": "string"
+    },
+    "TextSpan": {
+      "description": "Pointer to a concrete span in a text, with optional excerpt.",
+      "properties": {
+        "start_char": {
+          "title": "Start Char",
+          "type": "integer"
+        },
+        "end_char": {
+          "title": "End Char",
+          "type": "integer"
+        },
+        "sentence_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sentence Index"
+        },
+        "paragraph_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paragraph Index"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excerpt"
+        }
+      },
+      "required": [
+        "start_char",
+        "end_char"
+      ],
+      "title": "TextSpan",
+      "type": "object"
+    },
+    "VoiceMetrics": {
+      "description": "Topic-resistant stylometric representation for idiolect & voice modeling.",
+      "properties": {
+        "function_word_profile": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Function Word Profile",
+          "type": "object"
+        },
+        "pos_trigram_profile": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Pos Trigram Profile",
+          "type": "object"
+        },
+        "punctuation_profile": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Punctuation Profile",
+          "type": "object"
+        },
+        "sentence_opening_pos_profile": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Sentence Opening Pos Profile",
+          "type": "object"
+        },
+        "semicolon_per_1k_words": {
+          "default": 0.0,
+          "title": "Semicolon Per 1K Words",
+          "type": "number"
+        },
+        "emdash_per_1k_words": {
+          "default": 0.0,
+          "title": "Emdash Per 1K Words",
+          "type": "number"
+        },
+        "parenthetical_per_1k_words": {
+          "default": 0.0,
+          "title": "Parenthetical Per 1K Words",
+          "type": "number"
+        },
+        "colon_per_1k_words": {
+          "default": 0.0,
+          "title": "Colon Per 1K Words",
+          "type": "number"
+        }
+      },
+      "title": "VoiceMetrics",
+      "type": "object"
+    },
+    "VoiceSignatureSummary": {
+      "description": "Topic-resistant summary of a writer's recurring idiolect.",
+      "properties": {
+        "document_count": {
+          "default": 0,
+          "title": "Document Count",
+          "type": "integer"
+        },
+        "cross_topic_stability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cross Topic Stability"
+        },
+        "distinctive_function_words": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Distinctive Function Words",
+          "type": "array"
+        },
+        "distinctive_pos_motifs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Distinctive Pos Motifs",
+          "type": "array"
+        },
+        "signature_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signature Features",
+          "type": "array"
+        },
+        "punctuation_habits": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Punctuation Habits",
+          "type": "object"
+        }
+      },
+      "title": "VoiceSignatureSummary",
+      "type": "object"
+    },
+    "WriterAmbition": {
+      "enum": [
+        "personal_expression",
+        "skill_building",
+        "traditional_publication",
+        "indie_publication",
+        "academic_dissertation",
+        "scholarly_publication",
+        "professional_communication"
+      ],
+      "title": "WriterAmbition",
+      "type": "string"
+    },
+    "WriterExperience": {
+      "enum": [
+        "new_writer",
+        "developing",
+        "experienced",
+        "professional",
+        "academic_researcher"
+      ],
+      "title": "WriterExperience",
+      "type": "string"
+    },
+    "WriterGoalProfile": {
+      "description": "Structured representation of who the writer is, who they write for, and\nwhat communicative effects they intend.",
+      "properties": {
+        "label": {
+          "default": "Custom Writing Goal",
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "experience": {
+          "$ref": "#/$defs/WriterExperience",
+          "default": "developing"
+        },
+        "ambition": {
+          "$ref": "#/$defs/WriterAmbition",
+          "default": "skill_building"
+        },
+        "genre": {
+          "$ref": "#/$defs/Genre",
+          "default": "general_fiction"
+        },
+        "audience_age": {
+          "$ref": "#/$defs/AudienceAge",
+          "default": "general_adult"
+        },
+        "reading_expertise": {
+          "$ref": "#/$defs/ReadingExpertise",
+          "default": "general"
+        },
+        "purpose": {
+          "$ref": "#/$defs/CommunicativePurpose",
+          "default": "entertain_immerse"
+        },
+        "narrative_distance": {
+          "$ref": "#/$defs/NarrativeDistance",
+          "default": "moderate"
+        },
+        "pace": {
+          "$ref": "#/$defs/PacePreference",
+          "default": "balanced"
+        },
+        "conspicuousness": {
+          "$ref": "#/$defs/Conspicuousness",
+          "default": "balanced"
+        },
+        "exposition_tolerance": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Exposition Tolerance",
+          "type": "number"
+        },
+        "ambiguity_tolerance": {
+          "default": 0.4,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ambiguity Tolerance",
+          "type": "number"
+        },
+        "terminology_tolerance": {
+          "default": 0.4,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Terminology Tolerance",
+          "type": "number"
+        },
+        "register_period": {
+          "$ref": "#/$defs/RegisterPeriod",
+          "default": "contemporary"
+        },
+        "dialect": {
+          "$ref": "#/$defs/DialectVariety",
+          "default": "standard_us"
+        },
+        "dialogue_dialect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DialectVariety"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "custom_dialect_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Custom Dialect Notes"
+        },
+        "protected_features": {
+          "items": {
+            "$ref": "#/$defs/ProtectedFeature"
+          },
+          "title": "Protected Features",
+          "type": "array"
+        }
+      },
+      "title": "WriterGoalProfile",
+      "type": "object"
+    },
+    "WritingMode": {
+      "description": "Writing modality affects syntax and lexical distributions.",
+      "enum": [
+        "draft",
+        "revision",
+        "polished",
+        "outline_notes",
+        "freewrite"
+      ],
+      "title": "WritingMode",
+      "type": "string"
+    }
+  },
+  "description": "Full structured output of analyzing a piece of prose.",
+  "properties": {
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "writer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Writer Id"
+    },
+    "analyzed_at": {
+      "format": "date-time",
+      "title": "Analyzed At",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/DocumentMetadata"
+    },
+    "effective_goal": {
+      "$ref": "#/$defs/WriterGoalProfile"
+    },
+    "hierarchy": {
+      "$ref": "#/$defs/HierarchicalAnalysis"
+    },
+    "baselines": {
+      "$ref": "#/$defs/BaselineComparison"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "longitudinal_highlights": {
+      "items": {
+        "$ref": "#/$defs/FeatureEvolution"
+      },
+      "title": "Longitudinal Highlights",
+      "type": "array"
+    },
+    "voice_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VoiceSignatureSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "boundaries": {
+      "$ref": "#/$defs/MeasurementBoundaries"
+    }
+  },
+  "required": [
+    "document_id",
+    "metadata",
+    "effective_goal",
+    "hierarchy",
+    "baselines"
+  ],
+  "title": "AnalysisReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

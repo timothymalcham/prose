@@ -1,0 +1,74 @@
+[
+  {
+    "item_id": "a_fantasy",
+    "author": "author_a",
+    "topic": "fantasy",
+    "text": "And the iron gate groaned\u2014rust biting stone\u2014yet nobody stepped forward. But the torches kept guttering in the wind. Still we watched; still the tower held its breath. And then the bell cracked open, and ash drifted over the parapet."
+  },
+  {
+    "item_id": "a_marine",
+    "author": "author_a",
+    "topic": "marine_biology",
+    "text": "And the kelp forest swayed\u2014cold current pulling\u2014yet the reef stayed quiet. But the tide kept rising against the shelf. Still we drifted; still the hull creaked softly. And then the sonar pinged once, and silt curled above the trench."
+  },
+  {
+    "item_id": "a_transit",
+    "author": "author_a",
+    "topic": "urban_transit",
+    "text": "And the commuter train stalled\u2014steel screeching on wet rails\u2014yet nobody complained aloud. But the signal lamps stayed red down the tunnel. Still we waited; still the platform hummed overhead. And then the brakes released, and sparks leaped along the third rail."
+  },
+  {
+    "item_id": "a_botany",
+    "author": "author_a",
+    "topic": "botany",
+    "text": "And the cedar boughs bent\u2014heavy frost gripping pine needles\u2014yet nothing snapped. But the greenhouse glass steamed over anyway. Still we pruned; still the damp soil smelled sharp. And then the vents clicked open, and mist rolled across the benches."
+  },
+  {
+    "item_id": "b_fantasy",
+    "author": "author_b",
+    "topic": "fantasy",
+    "text": "The fortification of northern citadels was characterized by systematic masonry reinforcement and centralized garrison provisioning. Consequently, defensive resilience was maintained throughout prolonged winter blockades. Nevertheless, provincial governors frequently contested these statutory obligations."
+  },
+  {
+    "item_id": "b_marine",
+    "author": "author_b",
+    "topic": "marine_biology",
+    "text": "The stratification of pelagic thermal layers is governed by seasonal wind circulation and salinity gradients. Consequently, nutrient distribution across continental shelves exhibits measurable vertical variation. Nevertheless, resilient reef assemblages occasionally demonstrate localized physiological adaptation."
+  },
+  {
+    "item_id": "b_transit",
+    "author": "author_b",
+    "topic": "urban_transit",
+    "text": "The modernization of metropolitan rail corridors was constrained by fragmented municipal jurisdictions and legacy signaling infrastructure. Consequently, scheduling reliability declined during peak commuter intervals. Nevertheless, targeted substation upgrades substantially improved operational throughput."
+  },
+  {
+    "item_id": "b_botany",
+    "author": "author_b",
+    "topic": "botany",
+    "text": "The germination of alpine perennial species is regulated by prolonged vernalization and photoperiod sensitivity. Consequently, premature snowmelt disrupts synchronized pollination cycles across elevated meadows. Nevertheless, genetically diverse populations frequently preserve viable seed reserves."
+  },
+  {
+    "item_id": "c_fantasy",
+    "author": "author_c",
+    "topic": "fantasy",
+    "text": "I kept wondering (perhaps foolishly, given how late it had grown) whether our scouts would ever return through the eastern fog. Maybe I should have stayed near the hearth? Almost every watchman I knew seemed tired, though I could not quite blame them."
+  },
+  {
+    "item_id": "c_marine",
+    "author": "author_c",
+    "topic": "marine_biology",
+    "text": "I kept wondering (perhaps naively, given how murky the bay looked) whether our divers would actually spot the migrating rays before dusk. Maybe I should have checked the charts again? Almost every biologist I knew seemed hopeful, though I could not quite share their certainty."
+  },
+  {
+    "item_id": "c_transit",
+    "author": "author_c",
+    "topic": "urban_transit",
+    "text": "I kept wondering (perhaps impatiently, given how crowded the concourse felt) whether our express line would finally clear the junction before seven. Maybe I should have walked across the river instead? Almost every rider I watched seemed resigned, though I could not quite settle down."
+  },
+  {
+    "item_id": "c_botany",
+    "author": "author_c",
+    "topic": "botany",
+    "text": "I kept wondering (perhaps stubbornly, given how dry the spring remained) whether our heirloom saplings would survive another week without rain. Maybe I should have mulched the lower beds earlier? Almost every grower I asked seemed cautious, though I could not quite give up on the orchard."
+  }
+]

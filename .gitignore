@@ -1,13 +1,27 @@
-.venv/
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.ruff_cache/
-*.db
-*.sqlite
-*.sqlite3
+# Python
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/dist/
+**/build/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+
+# Rust
+**/target/
+
+# TypeScript / JavaScript / Node
+**/node_modules/
+**/.turbo/
+
+# Go / Swift / C++
+**/.build/
+**/cmake-build-*/
+
+# Local data & OS artifacts
+**/*.db
+**/*.sqlite
+**/*.sqlite3
 .DS_Store

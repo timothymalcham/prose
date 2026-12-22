@@ -1,0 +1,92 @@
+[
+  {
+    "item_id": "t1_a",
+    "text": "The small dog ran across the wet grass. It jumped over a low stone wall and barked at a bird. Sam laughed and threw a red ball into the yard.",
+    "target_difficulty": 1.0,
+    "label": "middle_grade"
+  },
+  {
+    "item_id": "t1_b",
+    "text": "Maya packed two apples and a warm coat. The sun came up behind the tall pine trees. She opened the wooden gate and walked down the dirt path.",
+    "target_difficulty": 1.0,
+    "label": "middle_grade"
+  },
+  {
+    "item_id": "t1_c",
+    "text": "Rain hit the glass roof all night. Leo sat by the fire and read his map. Soon the wind stopped, and the sky turned bright blue.",
+    "target_difficulty": 1.0,
+    "label": "middle_grade"
+  },
+  {
+    "item_id": "t2_a",
+    "text": "Kaelen crouched behind the rusted iron railing, watching the lantern light sweep across the courtyard. If the watchmen noticed the broken lock, Mara would lose her only chance to cross the bridge before midnight.",
+    "target_difficulty": 2.0,
+    "label": "ya_fiction"
+  },
+  {
+    "item_id": "t2_b",
+    "text": "The harbor smelled of salt, tar, and wet cedar planks. Elena folded the creased letter into her coat pocket while the ferry horn echoed off the cliffs, wondering whether her brother had already boarded the northern ship.",
+    "target_difficulty": 2.0,
+    "label": "ya_fiction"
+  },
+  {
+    "item_id": "t2_c",
+    "text": "Every corridor in the lower archive looked identical once the torches burned low. Jonah counted his footsteps along the mossy tiles, keeping one hand against the cold stone so he would not miss the hidden stairwell.",
+    "target_difficulty": 2.0,
+    "label": "ya_fiction"
+  },
+  {
+    "item_id": "t3_a",
+    "text": "Coastal municipalities increasingly confront difficult tradeoffs when deciding how to fund seawall repairs without draining budgets reserved for public transit. Although federal grants offset initial engineering expenses, long-term maintenance costs generally fall upon local taxpayers.",
+    "target_difficulty": 3.0,
+    "label": "general_nonfiction"
+  },
+  {
+    "item_id": "t3_b",
+    "text": "Modern botanical gardens serve simultaneously as recreational parks and living repositories for threatened plant species. By cataloging seed viability across changing climate zones, curators help conservationists identify which native grasses can survive prolonged summer droughts.",
+    "target_difficulty": 3.0,
+    "label": "general_nonfiction"
+  },
+  {
+    "item_id": "t3_c",
+    "text": "When urban planners redesigned the central freight corridor into a pedestrian avenue, neighborhood merchants initially worried that reduced parking would drive away regular customers. Within two years, however, foot traffic rose steadily enough to sustain dozens of independent shops.",
+    "target_difficulty": 3.0,
+    "label": "general_nonfiction"
+  },
+  {
+    "item_id": "t4_a",
+    "text": "Standing beneath the vaulted gallery where generations of provincial clerks had recorded grain levies in fading iron-gall ink, she recognized how effortlessly institutional habit disguises contingent political compromises as timeless administrative necessity.",
+    "target_difficulty": 4.0,
+    "label": "literary_dense"
+  },
+  {
+    "item_id": "t4_b",
+    "text": "Whatever consolation the ambassador derived from the treaty's meticulous phrasing dissolved as soon as winter couriers arrived from the frontier, bringing accounts of garrison commanders who interpreted every deliberate ambiguity in the protocol to their own strategic advantage.",
+    "target_difficulty": 4.0,
+    "label": "literary_dense"
+  },
+  {
+    "item_id": "t4_c",
+    "text": "In the lingering twilight that followed the autumn squall, the terraced vineyard resembled an abandoned amphitheater whose weathered retaining walls still preserved, in their uneven courses of limestone and slate, the forgotten geometry of three distinct agrarian eras.",
+    "target_difficulty": 4.0,
+    "label": "literary_dense"
+  },
+  {
+    "item_id": "t5_a",
+    "text": "The institutionalization of early modern maritime jurisprudence necessitated the systematic codification of jurisdictional boundaries across competing mercantile confederations whose customary privileges frequently contradicted metropolitan statutory decrees.",
+    "target_difficulty": 5.0,
+    "label": "academic_specialist"
+  },
+  {
+    "item_id": "t5_b",
+    "text": "Notwithstanding historiographical interpretations that emphasize fiscal centralization as a unidirectional bureaucratic transformation, archival correspondence demonstrates that provincial judicial estates retained substantial negotiative leverage through procedural obstructionism.",
+    "target_difficulty": 5.0,
+    "label": "academic_specialist"
+  },
+  {
+    "item_id": "t5_c",
+    "text": "Epistemological divergence among nineteenth-century comparative philologists reflected not merely methodological disagreements regarding morphological reconstruction, but foundational tensions concerning the teleological categorization of linguistic stratification.",
+    "target_difficulty": 5.0,
+    "label": "academic_specialist"
+  }
+]
